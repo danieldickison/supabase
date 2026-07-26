@@ -1,5 +1,5 @@
 import { createError } from 'h3'
-import { serverSupabaseClient, serverSupabaseUser, serverSupabaseSession } from '#supabase/server'
+import { serverSupabaseClient, serverSupabaseClaims, serverSupabaseSession } from '#supabase/server'
 
 export default defineEventHandler(async (event) => {
   const supabase = await serverSupabaseClient(event)
@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusMessage: 'Supabase client not found' })
   }
 
-  const user = await serverSupabaseUser(event)
+  const user = await serverSupabaseClaims(event)
   if (!user) {
     throw createError({ statusCode: 404, statusMessage: 'User not found' })
   }

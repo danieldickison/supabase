@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const supabase = useSupabaseClient()
-const user = useSupabaseUser()
+const user = useSupabaseClaims()
 
 const { data } = useAsyncData(async () => {
   if (!user.value?.email) return null

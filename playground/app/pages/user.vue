@@ -1,7 +1,7 @@
 <!-- eslint-disable no-console -->
 <script setup lang="ts">
 const supabase = useSupabaseClient()
-const user = useSupabaseUser()
+const user = useSupabaseClaims()
 const router = useRouter()
 const session = useSupabaseSession()
 

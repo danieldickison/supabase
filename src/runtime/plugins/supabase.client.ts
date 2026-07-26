@@ -6,7 +6,7 @@ import {
 } from '@supabase/supabase-js'
 import { fetchWithRetry } from '../utils/fetch-retry'
 import { useSupabaseSession } from '../composables/useSupabaseSession'
-import { useSupabaseUser } from '../composables/useSupabaseUser'
+import { useSupabaseClaims } from '../composables/useSupabaseClaims'
 import type { Plugin } from '#app'
 import { defineNuxtPlugin, useRuntimeConfig, useNuxtApp } from '#imports'
 
@@ -53,7 +53,7 @@ export default defineNuxtPlugin({
     provide('supabase', { client })
 
     const currentSession = useSupabaseSession()
-    const currentUser = useSupabaseUser()
+    const currentUser = useSupabaseClaims()
 
     // Restore session and user state from storage before auth middleware runs,
     // when not already hydrated by the server plugin (covers SPA mode).

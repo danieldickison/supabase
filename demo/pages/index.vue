@@ -2,7 +2,7 @@
 import type { Database } from '~~/types/database.types'
 
 const client = useSupabaseClient()
-const user = useSupabaseUser()
+const user = useSupabaseClaims()
 const toast = useToast()
 
 const tasksFromServer = ref()

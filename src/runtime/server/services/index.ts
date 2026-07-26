@@ -1,4 +1,5 @@
 export { serverSupabaseClient } from './serverSupabaseClient'
 export { serverSupabaseServiceRole } from './serverSupabaseServiceRole'
+export { serverSupabaseClaims } from './serverSupabaseClaims'
 export { serverSupabaseUser } from './serverSupabaseUser'
 export { serverSupabaseSession } from './serverSupabaseSession'

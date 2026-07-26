@@ -1,7 +1,10 @@
 import type { JwtPayload } from '@supabase/supabase-js'
-import { useState, type Ref } from '#imports'
+import type { Ref } from '#imports'
+import { useSupabaseClaims } from './useSupabaseClaims'
 
 /**
- * Reactive `User` state from Supabase. This is populated by the JWT Payload from the auth.getClaims() call.
+ * @deprecated Use `useSupabaseClaims()` instead. Despite the name, since v2 this
+ * returns the JWT payload from `auth.getClaims()`, not a supabase `User` object —
+ * the user id is the `sub` claim (there is no `id` field).
  */
-export const useSupabaseUser = (): Ref<JwtPayload | null> => useState<JwtPayload | null>('supabase_user', () => null)
+export const useSupabaseUser = (): Ref<JwtPayload | null> => useSupabaseClaims()

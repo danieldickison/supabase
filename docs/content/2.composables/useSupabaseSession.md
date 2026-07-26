@@ -13,7 +13,7 @@ const session = useSupabaseSession()
 ```
 
 ::tip
-If you just need the User's information you can use [useSupabaseUser](/composables/usesupabaseuser) which returns just the User information of the session.
+If you just need the authenticated user's identity or claims, you can use [useSupabaseClaims](/composables/usesupabaseclaims), which returns the session's JWT payload.
 ::
 
 ## Auth middleware

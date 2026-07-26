@@ -11,6 +11,10 @@ const user = useSupabaseUser()
 </script>
 ```
 
+::warning
+**Deprecated** — use [`useSupabaseClaims`](/composables/usesupabaseclaims) instead, which returns the same reactive state under a name that matches its value. Despite its name, since v2 this composable returns the session's JWT payload from `auth.getClaims()`, **not** a supabase `User` object. In particular there is no `id` field — the user id is the `sub` claim.
+::
+
 ## Auth middleware
 
 ::tip

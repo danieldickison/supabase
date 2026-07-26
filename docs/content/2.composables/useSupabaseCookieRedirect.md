@@ -13,7 +13,7 @@ The redirect path is not automatically used. Instead you must implement the logi
 
 ```vue
 <script setup>
-const user = useSupabaseUser()
+const user = useSupabaseClaims()
 const redirectInfo = useSupabaseCookieRedirect()
 
 watch(user, () => {

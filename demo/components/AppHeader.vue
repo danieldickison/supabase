@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const client = useSupabaseClient()
-const user = useSupabaseUser()
+const user = useSupabaseClaims()
 
 const logout = async () => {
   await client.auth.signOut()

@@ -3,9 +3,9 @@ import { getHeader } from 'h3'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { fetchWithRetry } from '../utils/fetch-retry'
 import { setCookies } from '../utils/cookies'
-import { serverSupabaseUser, serverSupabaseSession } from '../server/services'
+import { serverSupabaseClaims, serverSupabaseSession } from '../server/services'
 import { useSupabaseSession } from '../composables/useSupabaseSession'
-import { useSupabaseUser } from '../composables/useSupabaseUser'
+import { useSupabaseClaims } from '../composables/useSupabaseClaims'
 import { defineNuxtPlugin, useRequestEvent, useRuntimeConfig } from '#imports'
 import type { CookieOptions, Plugin } from '#app'
 
@@ -50,11 +50,11 @@ export default defineNuxtPlugin({
     if (useSsrCookies) {
       const [session, user] = await Promise.all([
         serverSupabaseSession(event).catch(() => null),
-        serverSupabaseUser(event).catch(() => null),
+        serverSupabaseClaims(event).catch(() => null),
       ])
 
       useSupabaseSession().value = session
-      useSupabaseUser().value = user
+      useSupabaseClaims().value = user
     }
   },
 }) as Plugin<{ client: SupabaseClient }>
